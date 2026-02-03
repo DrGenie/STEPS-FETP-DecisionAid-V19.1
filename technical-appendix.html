@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEPS User Guide – Field Epidemiology Training Programme (FETP) Planning</title>
+  <style>
+    :root{
+      --wb-blue:#0071BC;
+      --wb-blue-dark:#004B8D;
+      --wb-blue-soft:#E7F3FB;
+      --ink:#0B1F33;
+      --muted:#516579;
+      --border:#D7E2EC;
+      --bg:#F6F8FB;
+      --card:#FFFFFF;
+      --ok:#146B3A;
+      --warn:#B45309;
+      --bad:#B91C1C;
+      --radius:14px;
+      --shadow:0 10px 25px rgba(11,31,51,0.08);
+      --shadow-soft:0 2px 10px rgba(11,31,51,0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:var(--wb-blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      background:linear-gradient(135deg,var(--wb-blue-dark),var(--wb-blue));
+      color:#fff;
+      padding:28px 18px 18px;
+      border-bottom:1px solid rgba(255,255,255,0.18);
+    }
+    header .wrap{max-width:1100px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:26px;letter-spacing:0.2px}
+    header p{margin:0;color:rgba(255,255,255,0.88);max-width:920px}
+    main{max-width:1100px;margin:0 auto;padding:22px 18px 46px}
+    .grid{
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      .toc{position:relative;top:auto}
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-soft);
+      padding:14px 14px;
+    }
+    .toc{position:sticky;top:14px}
+    .toc h2{font-size:14px;margin:0 0 10px;color:var(--muted);letter-spacing:0.3px;text-transform:uppercase}
+    .toc ul{margin:0;padding-left:18px}
+    .toc li{margin:6px 0}
+    section{margin:0 0 18px}
+    section.card{padding:18px 18px}
+    h2{margin:0 0 10px;font-size:20px}
+    h3{margin:16px 0 8px;font-size:16px}
+    .callout{
+      background:var(--wb-blue-soft);
+      border:1px solid rgba(0,113,188,0.25);
+      border-radius:12px;
+      padding:12px 12px;
+      margin:12px 0;
+    }
+    .callout strong{color:var(--wb-blue-dark)}
+    .note{
+      border-left:4px solid var(--wb-blue);
+      padding:10px 12px;
+      background:#fff;
+      border-radius:10px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-soft);
+      margin:12px 0;
+    }
+    .warn{border-left-color:var(--warn)}
+    .ok{border-left-color:var(--ok)}
+    .bad{border-left-color:var(--bad)}
+    .kbd{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 6px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#fff;
+      color:var(--ink);
+      white-space:nowrap;
+    }
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      border:1px solid var(--border);
+      border-radius:12px;
+      overflow:hidden;
+      background:#fff;
+      margin:10px 0;
+    }
+    th,td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px}
+    th{background:#F1F6FB;color:var(--ink);text-align:left}
+    tr:last-child td{border-bottom:none}
+    .mono{font-family:var(--mono)}
+    .small{font-size:13px;color:var(--muted)}
+    .steps{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px 12px;
+      margin:10px 0;
+    }
+    .steps p{margin:0 0 10px}
+    .steps p:last-child{margin:0}
+    .divider{height:1px;background:var(--border);margin:14px 0}
+    footer{max-width:1100px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:13px}
+  
+    .formula{margin:0.6rem 0;padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:12px;background:var(--wb-blue-soft);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;color:var(--ink);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>STEPS – Plain‑language user guide for FETP planning</h1>
+    <p>
+      This guide explains how to use the STEPS decision aid to plan and appraise scale‑up pathways for India’s Field Epidemiology Training Programme.
+      It is written for non‑technical stakeholders. It tells you exactly what to do in each tab and how the tabs fit together.
+      Where helpful, it includes worked examples that you can follow step by step.
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <aside class="card toc">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#quickstart">Quick start workflow</a></li>
+        <li><a href="#concepts">Key concepts used in the tool</a></li>
+        <li><a href="#settings">Tab 1: Settings</a></li>
+        <li><a href="#configuration">Tab 2: Configuration</a></li>
+        <li><a href="#planner">Tab 3: Planner and baseline</a></li>
+        <li><a href="#results">Tab 4: Results</a></li>
+        <li><a href="#costing">Tab 5: Costing</a></li>
+        <li><a href="#national">Tab 6: National simulation and incremental appraisal</a></li>
+        <li><a href="#saved">Tab 7: Saved scenarios and Top‑5</a></li>
+        <li><a href="#copilot">Tab 8: Copilot and policy brief prompts</a></li>
+        <li><a href="#downloads">Downloads: PDF and Word outputs</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#troubleshooting">Troubleshooting and common checks</a></li>
+      </ul>
+    </aside>
+
+    <div>
+      <section id="quickstart" class="card">
+        <h2>Quick start workflow</h2>
+        <p>
+          The tool is designed so you can start with a baseline (status quo), then build a multi‑tier plan (a portfolio), then compare the plan to the baseline.
+          The simplest safe workflow is:
+        </p>
+
+        <div class="steps">
+          <p><strong>Step 1.</strong> Go to <strong>Planner</strong> and set the <strong>baseline</strong> for each tier (Frontline, Intermediate, Advanced). Then click <span class="kbd">Save baseline</span>.</p>
+          <p><strong>Step 2.</strong> Go to <strong>Configuration</strong> and configure one tier (for example Intermediate). Click <span class="kbd">Apply</span>. Repeat for other tiers. Each Apply <strong>adds to the portfolio</strong>; it does not replace your earlier tier.</p>
+          <p><strong>Step 3.</strong> Go to <strong>National simulation</strong>. The “Baseline vs scenario (incremental appraisal)” table shows the baseline, the portfolio scenario, and the incremental difference.</p>
+          <p><strong>Step 4.</strong> Go to <strong>Saved scenarios</strong> and save the portfolio scenario. Optionally shortlist and pin your top options.</p>
+          <p><strong>Step 5.</strong> In <strong>Planner</strong>, click <span class="kbd">Generate pathways</span> to create A/B/C pathway examples. Review and save them if useful.</p>
+          <p><strong>Step 6.</strong> Use <strong>Downloads</strong> to export a Word policy brief and Top‑5 summaries.</p>
+        </div>
+
+        <div class="callout">
+          <strong>Most important rule:</strong> use <span class="kbd">Apply</span> repeatedly in the Configuration tab to build a portfolio across tiers.
+          The National simulation incremental appraisal should reflect the cumulative portfolio, not only the last tier you applied.
+        </div>
+      </section>
+
+      <section id="concepts" class="card">
+        <h2>Key concepts used in the tool</h2>
+        <h3>Tier</h3>
+        <p>
+          A tier is a training level. STEPS typically uses three tiers: <strong>Frontline</strong>, <strong>Intermediate</strong>, and <strong>Advanced</strong>.
+          Each tier has its own training duration, completion, and cost structure.
+        </p>
+
+        <h3>Baseline vs scenario</h3>
+        <p>
+          The baseline is your status quo. A scenario is a proposed plan. In STEPS, the baseline is stored in the Planner tab and used as the comparison point.
+          When the tool shows “incremental appraisal”, it means “scenario minus baseline”.
+        </p>
+
+        <h3>Portfolio (multi‑tier plan)</h3>
+        <p>
+          A portfolio means you have configured more than one tier and you want the results to reflect the combined impact.
+          This is the standard way to build a national scale‑up plan. In the Configuration tab you apply tiers one by one.
+          STEPS accumulates them into a portfolio scenario.
+        </p>
+
+        <h3>Pathways A/B/C</h3>
+        <p>
+          Pathways are pre‑built multi‑year scale‑up patterns generated from your baseline and your current portfolio. They are designed to be decision‑ready options.
+          They are not “right” by default. They are a starting point to discuss feasibility, budget, and delivery capacity.
+        </p>
+
+        <h3>Response time</h3>
+        <p>
+          “Expected response time for events” is an operational assumption used to translate trained capacity into the ability to respond quickly to outbreaks and surveillance signals.
+          In this tool, you can select <strong>30</strong>, <strong>15</strong>, or <strong>7</strong> days. Faster response time is typically associated with higher value.
+        </p>
+
+        <div class="note">
+          <strong>Tip:</strong> If you change response time, make sure you apply your tier configuration again (Configuration tab) so the portfolio scenario reflects your updated assumption.
+        </div>
+      </section>
+
+      <section id="settings" class="card">
+        <h2>Tab 1: Settings</h2>
+        <p>
+          Settings controls the national context used throughout the tool. You usually set these once, then leave them stable while comparing scenarios.
+        </p>
+
+        <table>
+          <thead><tr><th>What you do</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Check population, planning horizon, and discounting</td>
+              <td>These influence long‑run benefits and present value calculations.</td>
+            </tr>
+            <tr>
+              <td>Confirm benchmark needs and targets</td>
+              <td>The tool uses targets (for example by 2030) to compute gaps and to help you interpret pathways.</td>
+            </tr>
+            <tr>
+              <td>Review default costs and multipliers</td>
+              <td>If your cost context differs from defaults, the cost and value estimates change. Keep this transparent.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note warn">
+          <strong>Check:</strong> Settings apply to both baseline and scenarios. If you change Settings mid‑analysis, re‑check saved scenarios and downloads to ensure coherence.
+        </div>
+      
+        <div class="callout">
+          <strong>Additional salary-based opportunity cost:</strong> The Settings tab includes a subsection titled
+          <em>Salary-based Opportunity Cost (Additional)</em> with editable monthly salary inputs for faculty, coordinators, and participants.
+          These are stored with each scenario configuration and are used only for the additional salary-based opportunity cost module.
+        </div>
+
+      </section>
+
+      <section id="configuration" class="card">
+        <h2>Tab 2: Configuration</h2>
+        <p>
+          Configuration is where you build your plan. You choose a tier, set the number of cohorts and trainees, and set operational parameters.
+          Then you click <span class="kbd">Apply</span> to add it to your portfolio.
+        </p>
+
+        <h3>What the key fields mean</h3>
+        <table>
+          <thead><tr><th>Field</th><th>Meaning</th><th>Practical guidance</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Tier</td>
+              <td>Frontline / Intermediate / Advanced</td>
+              <td>Build a national plan by applying tiers one by one.</td>
+            </tr>
+            <tr>
+              <td>Cohorts</td>
+              <td>Number of training cohorts to run</td>
+              <td>If you apply the same tier again, STEPS adds cohorts rather than replacing them.</td>
+            </tr>
+            <tr>
+              <td>Trainees per cohort</td>
+              <td>Scale per cohort</td>
+              <td>Represents class size. Be realistic about faculty and mentorship capacity.</td>
+            </tr>
+            <tr>
+              <td>Completion rate</td>
+              <td>Share that completes training</td>
+              <td>Use conservative values if scale‑up is rapid.</td>
+            </tr>
+            <tr>
+              <td>Career incentive, mentorship intensity, delivery mode</td>
+              <td>Operational levers that influence performance and cost</td>
+              <td>Keep these aligned with feasibility. They are also tracked in baseline and in saved scenarios.</td>
+            </tr>
+            <tr>
+              <td>Expected response time</td>
+              <td>30 / 15 / 7 days</td>
+              <td>Choose a value consistent with operational commitments. Faster response tends to increase value.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>Portfolio accumulation:</strong> The Apply button updates a cumulative portfolio. If you apply Intermediate and then Advanced, the scenario results should reflect both tiers.
+          If you apply Intermediate again, the tool adds cohorts to Intermediate in the portfolio.
+        </div>
+
+        <div class="note ok">
+          <strong>Good practice:</strong> After each Apply, move to National simulation to confirm the “scenario” column reflects the cumulative plan you intended.
+        </div>
+      </section>
+
+      <section id="planner" class="card">
+        <h2>Tab 3: Planner and baseline</h2>
+        <p>
+          The Planner tab is where you set the baseline (status quo) and where you create pathways.
+          The baseline is stored per tier and includes the operational parameters used by STEPS.
+        </p>
+
+        <h3>Baseline setup</h3>
+        <p>
+          For each tier, enter baseline values for:
+          cohorts, trainees per cohort, cost per trainee, completion, career incentive, mentorship intensity, delivery mode, and response time.
+          Then click <span class="kbd">Save baseline</span>.
+        </p>
+
+        <div class="note">
+          <strong>Save baseline</strong> is important. It locks in your baseline for comparisons and ensures the Saved Scenarios table and downloads use correct baseline inputs.
+        </div>
+
+        <h3>Copy buttons</h3>
+        <table>
+          <thead><tr><th>Button</th><th>What it does</th><th>When to use it</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Copy current settings to baseline</td>
+              <td>Copies the current Configuration tier settings into the baseline editor for that tier, including career, mentorship, delivery, and response time.</td>
+              <td>When the “status quo” is best represented by what you just configured.</td>
+            </tr>
+            <tr>
+              <td>Copy baseline to current configuration</td>
+              <td>Pushes the baseline values for the selected tier back into Configuration.</td>
+              <td>When you want to start scenario building from the baseline as your starting point.</td>
+            </tr>
+            <tr>
+              <td>Reset baseline to default</td>
+              <td>Resets baseline values to the tool defaults.</td>
+              <td>When you want a clean baseline and will re-enter values.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Generate pathways A/B/C</h3>
+        <p>
+          Pathways are generated from your baseline and your current portfolio.
+          The tool creates three pathway patterns to illustrate feasible options that reach targets by 2030.
+          The generated pathways include full tier parameters (career, mentorship, delivery, response time) so they can be saved and reloaded without missing fields.
+        </p>
+
+        <div class="note ok">
+          <strong>Expected behaviour:</strong> When you click <span class="kbd">Generate pathways</span>, you should see a bottom‑right confirmation message and the pathways should appear in Saved Scenarios.
+        </div>
+      </section>
+
+      <section id="results" class="card">
+        <h2>Tab 4: Results</h2>
+        <p>
+          Results summarises the scenario outputs: graduates by tier, timing, and estimated impacts.
+          If you are using a portfolio, the Results tab should report totals as the sum across tiers.
+        </p>
+
+        <div class="note">
+          <strong>Interpretation:</strong> Graduates are the first output to check. If graduates do not look right, your cohorts and trainees settings are the first place to review.
+        </div>
+      </section>
+
+      <section id="costing" class="card">
+        <h2>Tab 5: Costing</h2>
+        <p>
+          Costing translates the training plan into annual and total costs, including present value. Use this tab to check affordability and budget staging.
+        </p>
+
+        <div class="callout">
+          <strong>Practical check:</strong> If you scale cohorts quickly, cost increases rapidly. Use the pathway view to phase scale‑up across years.
+        </div>
+      
+        <h3>Financial vs economic costs</h3>
+        <p>
+          STEPS distinguishes <strong>financial costs</strong> (cash outlays paid by the programme) from <strong>economic costs</strong> (which additionally value time diverted from regular duties).
+          The main headline cost used in benefit–cost calculations is the <strong>Total economic cost</strong>:
+        </p>
+        <p class="formula">
+          Total economic cost = Financial cost + Existing opportunity cost + Salary‑based opportunity cost (additional)
+        </p>
+
+        <h3>Opportunity cost methodologies</h3>
+        <p>
+          The tool now reports two opportunity cost components in parallel. Both are <strong>indirect (non‑financial) costs</strong>. They are shown separately for transparency and are added to the financial cost to form the total economic cost when the opportunity cost switch is on.
+        </p>
+
+        <h4>1) Existing opportunity cost (unchanged)</h4>
+        <p>
+          The existing STEPS opportunity cost calculation uses the original template‑based method (an opportunity‑cost rate applied to programme delivery costs).
+          This module is preserved exactly as implemented in the starting version and continues to be labelled as <em>Existing opportunity cost</em>.
+        </p>
+
+        <h4>2) Salary‑based opportunity cost (additional)</h4>
+        <p>
+          The additional salary‑based method values time diverted from regular duties for three roles: <strong>faculty</strong>, <strong>coordinators</strong>, and <strong>participants</strong>.
+          It is not a cash payment; it is an economic valuation of time. Monthly salary inputs are editable in <strong>Settings</strong> and are stored with each scenario.
+        </p>
+
+        <p>
+          For fully in‑person programmes:
+        </p>
+        <p class="formula">
+          OC<sub>r</sub> = MonthlySalary<sub>r</sub> × ProgrammeDuration<sub>months</sub> × N<sub>r</sub>
+        </p>
+
+        <p>
+          For blended programmes (online plus contact sessions), participants and coordinators are counted only for contact days, while faculty are counted for contact days plus 50% of the non‑contact duration:
+        </p>
+        <p class="formula">
+          OC<sub>participant/coordinator</sub> = MonthlySalary<sub>r</sub> × (D<sub>c</sub>/30) × N<sub>r</sub>
+        </p>
+        <p class="formula">
+          OC<sub>faculty</sub> = MonthlySalary<sub>faculty</sub> × ((D<sub>c</sub>/30) + 0.5 × ((D<sub>t</sub> − D<sub>c</sub>)/30)) × N<sub>faculty</sub>
+        </p>
+
+        <p>
+          Default contact‑day assumptions used by the salary‑based module for blended delivery are: Frontline 20 days, Intermediate 60 days, Advanced 90 days (across the full programme duration).
+          These are displayed in the Settings tab and can be revised in future tool versions if programme designs change.
+          Faculty counts are proxied using <em>mentors required per cohort</em> from the mentorship capacity module; coordinators are assumed to be one per cohort; participants equal the number of trainees per cohort.
+        </p>
+
+        <div class="callout">
+          <strong>Why include an additional method?</strong>
+          The salary‑based method provides a transparent, conservative, salary‑anchored valuation that is easy to communicate to stakeholders.
+          Reporting both methods side‑by‑side allows sensitivity checks without removing the original approach.
+        </div>
+
+      </section>
+
+      <section id="national" class="card">
+        <h2>Tab 6: National simulation and incremental appraisal</h2>
+        <p>
+          This tab is the decision summary. It shows baseline, scenario, and incremental differences.
+          Under portfolio mode, the scenario column should reflect the cumulative plan across tiers.
+        </p>
+
+        <h3>Baseline vs scenario (incremental appraisal)</h3>
+        <p>
+          The table reports:
+          Intermediate graduates, Advanced graduates, Intermediate + Advanced combined, total graduates, total cost, total benefits, net benefits, and benefit–cost ratios.
+          The “incremental” values are scenario minus baseline.
+        </p>
+
+        <div class="note ok">
+          <strong>Important:</strong> If you apply Intermediate and then apply Advanced, the scenario column should include both Intermediate and Advanced graduates (and their combined total).
+          If it shows only the newest tier, go back to Configuration and confirm you used Apply, then check that the scenario label indicates a portfolio.
+        </div>
+      </section>
+
+      <section id="saved" class="card">
+        <h2>Tab 7: Saved scenarios and Top‑5</h2>
+        <p>
+          Saved scenarios is your scenario library. It stores both single-tier scenarios and portfolio scenarios, including pathways A/B/C.
+          Saved scenarios are stored in your browser storage, so they persist when you reload the page on the same device and browser profile.
+        </p>
+
+        <h3>What is stored</h3>
+        <p>
+          Each saved scenario records all parameters needed to reproduce the outputs, including planner parameters:
+          career incentive, mentorship intensity, delivery mode, and response time. Portfolio scenarios store tier‑by‑tier values.
+        </p>
+
+        <h3>Shortlist and pin</h3>
+        <p>
+          Use shortlist to mark scenarios you want in your Top‑5 list. Use pin for the small set you want to highlight most strongly.
+          Top‑5 downloads use the shortlist and pin state.
+        </p>
+
+        <div class="note warn">
+          <strong>Consistency check:</strong> If you see hyphens in the Saved Scenarios table, it usually means the scenario record is missing fields.
+          In a healthy state, portfolio rows show tier summaries rather than hyphens.
+        </div>
+      </section>
+
+      <section id="copilot" class="card">
+        <h2>Tab 8: Copilot and policy brief prompts</h2>
+        <p>
+          The Copilot tab provides copy‑ready prompts you can paste into Microsoft Copilot or ChatGPT to produce a policy brief.
+          The prompts are designed to be operational: they describe phased implementation, how the plan reaches the 2030 target, and what must happen each year.
+        </p>
+
+        <div class="callout">
+          <strong>Policy brief length:</strong> The prompt requests a brief of <strong>3 to 5 pages maximum</strong>, written as continuous prose with headings and paragraphs only.
+        </div>
+      </section>
+
+      <section id="downloads" class="card">
+        <h2>Downloads: PDF and Word outputs</h2>
+        <p>
+          STEPS supports downloads so you can share results easily. Downloads should be decision‑ready and use professional formatting.
+        </p>
+
+        <h3>Top‑5 PDF</h3>
+        <p>
+          Produces a short PDF summarising your shortlisted and pinned scenarios. Use this for quick meetings.
+        </p>
+
+        <h3>Policy brief Word</h3>
+        <p>
+          Produces a Word document that contains a policy brief plus results tables.
+          It is designed to be edited by policy teams and shared in email chains.
+          It uses standard fonts and sizes and avoids formatting issues.
+        </p>
+
+        <h3>Top‑5 Word</h3>
+        <p>
+          Produces a Word document that summarises the Top‑5 scenarios in a clean table with brief narrative.
+        </p>
+
+        <div class="note ok">
+          <strong>Tip:</strong> If a download button does nothing, first check your shortlist state, then reload the page, then try again.
+          The tool should show a confirmation message when a download is created.
+        </div>
+      </section>
+
+      <section id="examples" class="card">
+        <h2>Worked examples</h2>
+
+        <h3>Example 1: Build a simple two-tier portfolio and save it</h3>
+        <p class="small">
+          This example shows the portfolio logic. The exact numbers will vary by your Settings and cost assumptions, but the workflow is the same.
+        </p>
+
+        <div class="steps">
+          <p><strong>Step 1 (baseline).</strong> In Planner, enter baseline values for each tier and click <span class="kbd">Save baseline</span>. Keep response time at <span class="kbd">15 days</span> for Intermediate and <span class="kbd">7 days</span> for Advanced if you want a faster response assumption for higher tiers.</p>
+          <p><strong>Step 2 (Intermediate).</strong> In Configuration: Tier = Intermediate, Cohorts = 4, Trainees = 30, Completion = 0.85, set career and mentorship to medium, response time = 15 days. Click <span class="kbd">Apply</span>.</p>
+          <p><strong>Step 3 (Advanced).</strong> In Configuration: Tier = Advanced, Cohorts = 2, Trainees = 20, Completion = 0.80, response time = 7 days. Click <span class="kbd">Apply</span>.</p>
+          <p><strong>Step 4 (verify accumulation).</strong> Go to National simulation. The scenario column should now show Intermediate graduates and Advanced graduates, and the combined total should be the sum of both. If it shows only Advanced, your Apply did not accumulate and you should recheck.</p>
+          <p><strong>Step 5 (save).</strong> Go to Saved scenarios. Click Save current scenario. Confirm the saved row shows tier parameters and does not show hyphens. Shortlist it if it is a candidate plan.</p>
+        </div>
+
+        <h3>Example 2: Add more Intermediate cohorts later</h3>
+        <div class="steps">
+          <p><strong>Step 1.</strong> Return to Configuration and select Intermediate.</p>
+          <p><strong>Step 2.</strong> Increase cohorts by applying again. For example set Cohorts = 1 and click <span class="kbd">Apply</span>. This should add one cohort to the Intermediate tier in the portfolio.</p>
+          <p><strong>Step 3.</strong> Check National simulation again. Intermediate graduates should increase while Advanced graduates remain the same.</p>
+        </div>
+
+        <h3>Example 3: Generate pathways A/B/C and export a brief</h3>
+        <div class="steps">
+          <p><strong>Step 1.</strong> Make sure your baseline is saved and you have a portfolio scenario applied.</p>
+          <p><strong>Step 2.</strong> In Planner, click <span class="kbd">Generate pathways</span>. Confirm a toast appears.</p>
+          <p><strong>Step 3.</strong> In Saved scenarios, you should see Pathway A, Pathway B, and Pathway C. Shortlist the best two and pin the best one.</p>
+          <p><strong>Step 4.</strong> Download Top‑5 PDF for a quick pack, and download the Policy brief Word for a longer written narrative.</p>
+        </div>
+      </section>
+
+      <section id="troubleshooting" class="card">
+        <h2>Troubleshooting and common checks</h2>
+
+        <h3>I clicked a Planner button and nothing happened</h3>
+        <p>
+          You should see a toast message at the bottom right. If you do not, refresh the page and try again.
+          If it still fails, check your browser console for errors. The tool is designed to avoid silent failures and should show an error toast instead of crashing.
+        </p>
+
+        <h3>The National simulation scenario column shows only the latest tier</h3>
+        <p>
+          This usually means you replaced your plan rather than building a portfolio.
+          Go back to Configuration and use Apply for each tier. The tool should accumulate tiers into a portfolio scenario.
+          Then recheck National simulation.
+        </p>
+
+        <h3>Saved scenarios show hyphens</h3>
+        <p>
+          This means a scenario record is missing fields or is in an older format.
+          Save the scenario again in the current version. New saves include planner parameters and portfolio tier summaries.
+        </p>
+
+        <h3>Downloads do not start</h3>
+        <p>
+          For Top‑5 outputs, confirm you have shortlisted at least one scenario. For Word exports, ensure your browser allows downloads.
+          The tool should show a toast confirming a download was generated.
+        </p>
+
+        <div class="divider"></div>
+        <p class="small">
+          This appendix is a user guide. It does not replace programme policy documents or budgeting rules. Use it to structure planning discussions and ensure transparent assumptions.
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  STEPS decision aid user guide. Built for FETP planning and scale‑up discussions.  
+  If you share screenshots or exported documents, include the baseline assumptions and the scenario name so readers can interpret the results correctly.
+</footer>
+</body>
+</html>
